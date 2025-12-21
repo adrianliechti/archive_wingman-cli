@@ -24,16 +24,17 @@ func Run(ctx context.Context, client *wingman.Client, model, prompt string) erro
 			wingman.UserMessage(prompt),
 		},
 
-		CompleteOptions: wingman.CompleteOptions{
-			Stream: func(ctx context.Context, completion wingman.Completion) error {
-				print(completion.Message.Text())
-				return nil
-			},
-		},
+		CompleteOptions: wingman.CompleteOptions{},
 	}
 
-	if _, err := client.Completions.New(ctx, input); err != nil {
-		return err
+	for c, err := range client.Completions.NewStream(ctx, input) {
+		if err != nil {
+			return err
+		}
+
+		if c.Message != nil {
+			print(c.Message.Text())
+		}
 	}
 
 	cli.Info()

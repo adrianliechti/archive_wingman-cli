@@ -12,12 +12,7 @@ func Run(ctx context.Context, client *wingman.Client, model string) error {
 	input := wingman.CompletionRequest{
 		Model: model,
 
-		CompleteOptions: wingman.CompleteOptions{
-			Stream: func(ctx context.Context, completion wingman.Completion) error {
-				print(completion.Message.Text())
-				return nil
-			},
-		},
+		CompleteOptions: wingman.CompleteOptions{},
 	}
 
 	if instructions := app.MustParseInstructions(); instructions != "" {
@@ -41,13 +36,21 @@ func Run(ctx context.Context, client *wingman.Client, model string) error {
 
 		input.Messages = append(input.Messages, wingman.UserMessage(prompt))
 
-		completion, err := client.Completions.New(ctx, input)
+		acc := wingman.CompletionAccumulator{}
 
-		if err != nil {
-			return err
+		for c, err := range client.Completions.NewStream(ctx, input) {
+			if err != nil {
+				return err
+			}
+
+			if c.Message != nil {
+				print(c.Message.Text())
+			}
+
+			acc.Add(*c)
 		}
 
-		input.Messages = append(input.Messages, *completion.Message)
+		input.Messages = append(input.Messages, *acc.Result().Message)
 
 		cli.Info()
 		cli.Info()
