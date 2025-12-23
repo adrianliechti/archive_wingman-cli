@@ -49,7 +49,7 @@ func (c *Command) Tools(ctx context.Context) ([]tool.Tool, error) {
 				},
 			},
 
-			ToolHandler: func(ctx context.Context, params map[string]any) (any, error) {
+			Call: func(ctx context.Context, params map[string]any) (any, error) {
 				argsInterface := params["args"]
 				var args []string
 

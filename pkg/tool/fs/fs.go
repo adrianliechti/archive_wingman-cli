@@ -67,7 +67,7 @@ func (fs *FS) Tools(ctx context.Context) ([]tool.Tool, error) {
 				Required: []string{"path", "pattern"},
 			},
 
-			ToolHandler: func(ctx context.Context, params map[string]any) (any, error) {
+			Call: func(ctx context.Context, params map[string]any) (any, error) {
 				path := params["path"].(string)
 				pattern := params["pattern"].(string)
 
@@ -89,7 +89,8 @@ func (fs *FS) Tools(ctx context.Context) ([]tool.Tool, error) {
 
 				Required: []string{"path"},
 			},
-			ToolHandler: func(ctx context.Context, params map[string]any) (any, error) {
+
+			Call: func(ctx context.Context, params map[string]any) (any, error) {
 				path := params["path"].(string)
 				return fs.ListDir(path)
 			},
@@ -110,7 +111,7 @@ func (fs *FS) Tools(ctx context.Context) ([]tool.Tool, error) {
 				Required: []string{"path"},
 			},
 
-			ToolHandler: func(ctx context.Context, params map[string]any) (any, error) {
+			Call: func(ctx context.Context, params map[string]any) (any, error) {
 				path := params["path"].(string)
 				return fs.ReadFile(path)
 			},
@@ -135,7 +136,7 @@ func (fs *FS) Tools(ctx context.Context) ([]tool.Tool, error) {
 				Required: []string{"path", "content"},
 			},
 
-			ToolHandler: func(ctx context.Context, params map[string]any) (any, error) {
+			Call: func(ctx context.Context, params map[string]any) (any, error) {
 				path := params["path"].(string)
 				data := params["content"].(string)
 
@@ -162,7 +163,7 @@ func (fs *FS) Tools(ctx context.Context) ([]tool.Tool, error) {
 				Required: []string{"path"},
 			},
 
-			ToolHandler: func(ctx context.Context, params map[string]any) (any, error) {
+			Call: func(ctx context.Context, params map[string]any) (any, error) {
 				path := params["path"].(string)
 
 				if err := fs.DeleteFile(path); err != nil {
@@ -188,7 +189,7 @@ func (fs *FS) Tools(ctx context.Context) ([]tool.Tool, error) {
 				Required: []string{"path"},
 			},
 
-			ToolHandler: func(ctx context.Context, params map[string]any) (any, error) {
+			Call: func(ctx context.Context, params map[string]any) (any, error) {
 				path := params["path"].(string)
 
 				if err := fs.CreateDir(path); err != nil {
@@ -214,7 +215,7 @@ func (fs *FS) Tools(ctx context.Context) ([]tool.Tool, error) {
 				Required: []string{"path"},
 			},
 
-			ToolHandler: func(ctx context.Context, params map[string]any) (any, error) {
+			Call: func(ctx context.Context, params map[string]any) (any, error) {
 				path := params["path"].(string)
 
 				if err := fs.DeleteDir(path); err != nil {

@@ -84,7 +84,7 @@ func (c *Client) Tools(ctx context.Context) ([]tool.Tool, error) {
 			Required: []string{"url"},
 		},
 
-		ToolHandler: func(ctx context.Context, params map[string]any) (any, error) {
+		Call: func(ctx context.Context, params map[string]any) (any, error) {
 			url, ok := params["url"].(string)
 
 			if !ok {

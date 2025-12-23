@@ -16,9 +16,9 @@ type Tool struct {
 
 	Schema *Schema
 
-	ToolHandler
+	Call CallHandler
 }
 
 type Schema = jsonschema.Schema
 
-type ToolHandler = func(ctx context.Context, args map[string]any) (any, error)
+type CallHandler = func(ctx context.Context, args map[string]any) (any, error)

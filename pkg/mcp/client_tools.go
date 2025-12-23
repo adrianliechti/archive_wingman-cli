@@ -39,7 +39,7 @@ func (c *Client) Tools(ctx context.Context) ([]tool.Tool, error) {
 
 				Schema: &schema,
 
-				ToolHandler: func(ctx context.Context, params map[string]any) (any, error) {
+				Call: func(ctx context.Context, params map[string]any) (any, error) {
 					session, err := c.createSession(ctx, name)
 
 					if err != nil {

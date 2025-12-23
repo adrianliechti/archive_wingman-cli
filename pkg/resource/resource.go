@@ -4,7 +4,7 @@ import (
 	"context"
 )
 
-type ContentFn func(ctx context.Context) ([]byte, error)
+type ReadHandler func(ctx context.Context) (any, error)
 
 type Resource struct {
 	URI string
@@ -12,6 +12,7 @@ type Resource struct {
 	Name        string
 	Description string
 
-	Content     ContentFn
 	ContentType string
+
+	Read ReadHandler
 }

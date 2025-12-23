@@ -9,11 +9,12 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/rs/cors"
 
+	"github.com/adrianliechti/wingman-cli/pkg/resource"
 	"github.com/adrianliechti/wingman-cli/pkg/tool"
 	wingman "github.com/adrianliechti/wingman/pkg/client"
 )
 
-func Run(ctx context.Context, client *wingman.Client, instructions string, tools []tool.Tool) error {
+func Run(ctx context.Context, client *wingman.Client, instructions string, tools []tool.Tool, resources []resource.Resource) error {
 	impl := &mcp.Implementation{
 		Name: "wingman",
 
@@ -34,7 +35,7 @@ func Run(ctx context.Context, client *wingman.Client, instructions string, tools
 			var args map[string]any
 			json.Unmarshal(req.Params.Arguments, &args)
 
-			result, err := t.ToolHandler(ctx, args)
+			result, err := t.Call(ctx, args)
 
 			if err != nil {
 				return nil, err
@@ -74,6 +75,70 @@ func Run(ctx context.Context, client *wingman.Client, instructions string, tools
 		}
 
 		s.AddTool(tool, handler)
+	}
+
+	for _, r := range resources {
+		handler := func(ctx context.Context, req *mcp.ReadResourceRequest) (*mcp.ReadResourceResult, error) {
+			result, err := r.Read(ctx)
+
+			if err != nil {
+				return nil, err
+			}
+
+			switch v := result.(type) {
+			case *mcp.ReadResourceResult:
+				return v, nil
+
+			case string:
+				return &mcp.ReadResourceResult{
+					Contents: []*mcp.ResourceContents{
+						{
+							URI:      r.URI,
+							MIMEType: r.ContentType,
+
+							Text: v,
+						},
+					},
+				}, nil
+
+			case []byte:
+				return &mcp.ReadResourceResult{
+					Contents: []*mcp.ResourceContents{
+						{
+							URI:      r.URI,
+							MIMEType: r.ContentType,
+
+							Blob: v,
+						},
+					},
+				}, nil
+
+			default:
+				data, _ := json.Marshal(v)
+
+				return &mcp.ReadResourceResult{
+					Contents: []*mcp.ResourceContents{
+						{
+							URI:      r.URI,
+							MIMEType: r.ContentType,
+
+							Blob: data,
+						},
+					},
+				}, nil
+			}
+		}
+
+		resource := &mcp.Resource{
+			URI: r.URI,
+
+			Name:        r.Name,
+			Description: r.Description,
+
+			MIMEType: r.ContentType,
+		}
+
+		s.AddResource(resource, handler)
 	}
 
 	addr := "localhost:4200"

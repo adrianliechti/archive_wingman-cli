@@ -12,6 +12,7 @@ import (
 
 func Run(ctx context.Context, client *wingman.Client) error {
 	tools := app.MustConnectTools(ctx)
+	resources := app.MustConnectResources(ctx)
 	instructions := app.MustParseInstructions()
 
 	//tools = util.OptimizeTools(client, app.DefaultModel, tools)
@@ -26,5 +27,5 @@ func Run(ctx context.Context, client *wingman.Client) error {
 
 	cli.Info()
 
-	return bridge.Run(ctx, client, instructions, tools)
+	return bridge.Run(ctx, client, instructions, tools, resources)
 }

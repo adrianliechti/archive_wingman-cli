@@ -47,7 +47,7 @@ func (c *Client) Tools(ctx context.Context) ([]tool.Tool, error) {
 			Required: []string{"query"},
 		},
 
-		ToolHandler: func(ctx context.Context, params map[string]any) (any, error) {
+		Call: func(ctx context.Context, params map[string]any) (any, error) {
 			query, ok := params["query"].(string)
 
 			if !ok {

@@ -9,7 +9,6 @@ import (
 	"github.com/adrianliechti/wingman-cli/pkg/tool"
 	"github.com/adrianliechti/wingman-cli/pkg/tool/cmd"
 	"github.com/adrianliechti/wingman-cli/pkg/tool/fs"
-	"github.com/adrianliechti/wingman-cli/pkg/util"
 
 	"github.com/adrianliechti/go-cli"
 	wingman "github.com/adrianliechti/wingman/pkg/client"
@@ -46,7 +45,6 @@ func Run(ctx context.Context, client *wingman.Client) error {
 	for _, name := range []string{"git", "wget", "curl", "docker", "kubectl", "helm", "jq", "yq"} {
 		if c, err := cmd.New(name); err == nil {
 			t, _ := c.Tools(ctx)
-			t = util.OptimizeTools(client, app.DefaultModel, t)
 
 			tools = append(tools, t...)
 		}

@@ -25,7 +25,7 @@ func Tools(ctx context.Context) ([]tool.Tool, error) {
 				Required: []string{"thoughts"},
 			},
 
-			ToolHandler: func(ctx context.Context, params map[string]any) (any, error) {
+			Call: func(ctx context.Context, params map[string]any) (any, error) {
 				thoughts := params["thoughts"].(string)
 				return thoughts, nil
 			},

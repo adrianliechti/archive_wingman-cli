@@ -5,6 +5,7 @@ import (
 	_ "embed"
 
 	"github.com/adrianliechti/wingman-cli/pkg/bridge"
+	"github.com/adrianliechti/wingman-cli/pkg/resource"
 	"github.com/adrianliechti/wingman-cli/pkg/tool"
 	"github.com/adrianliechti/wingman-cli/pkg/tool/browser"
 	"github.com/adrianliechti/wingman-cli/pkg/tool/duckduckgo"
@@ -45,6 +46,7 @@ func Run(ctx context.Context, client *wingman.Client) error {
 	cli.Info()
 
 	var tools []tool.Tool
+	var resources []resource.Resource
 
 	if t, err := fs.Tools(ctx); err == nil {
 		tools = append(tools, t...)
@@ -58,5 +60,5 @@ func Run(ctx context.Context, client *wingman.Client) error {
 		tools = append(tools, t...)
 	}
 
-	return bridge.Run(ctx, client, "", tools)
+	return bridge.Run(ctx, client, "", tools, resources)
 }

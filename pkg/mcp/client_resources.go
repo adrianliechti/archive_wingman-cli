@@ -2,7 +2,6 @@ package mcp
 
 import (
 	"context"
-	"errors"
 
 	"github.com/adrianliechti/wingman-cli/pkg/resource"
 
@@ -36,7 +35,7 @@ func (c *Client) Resources(ctx context.Context) ([]resource.Resource, error) {
 
 				ContentType: r.MIMEType,
 
-				Content: func(ctx context.Context) ([]byte, error) {
+				Read: func(ctx context.Context) (any, error) {
 					session, err := c.createSession(ctx, name)
 
 					if err != nil {
@@ -45,30 +44,9 @@ func (c *Client) Resources(ctx context.Context) ([]resource.Resource, error) {
 
 					defer session.Close()
 
-					resp, err := session.ReadResource(ctx, &mcp.ReadResourceParams{
+					return session.ReadResource(ctx, &mcp.ReadResourceParams{
 						URI: r.URI,
 					})
-
-					if err != nil {
-						return nil, err
-					}
-
-					if len(resp.Contents) > 1 {
-						return nil, errors.New("multiple contents not supported")
-					}
-
-					if len(resp.Contents) == 1 {
-						content := resp.Contents[0]
-						if len(content.Blob) > 0 {
-							return content.Blob, nil
-						}
-
-						if len(content.Text) > 0 {
-							return []byte(content.Text), nil
-						}
-					}
-
-					return nil, errors.New("no content returned")
 				},
 			}
 
