@@ -72,6 +72,8 @@ func Run(ctx context.Context, client *wingman.Client, instructions string, tools
 			Description: t.Description,
 
 			InputSchema: t.Schema,
+
+			Meta: t.Meta,
 		}
 
 		s.AddTool(tool, handler)
@@ -136,6 +138,8 @@ func Run(ctx context.Context, client *wingman.Client, instructions string, tools
 			Description: r.Description,
 
 			MIMEType: r.ContentType,
+
+			Meta: r.Meta,
 		}
 
 		s.AddResource(resource, handler)

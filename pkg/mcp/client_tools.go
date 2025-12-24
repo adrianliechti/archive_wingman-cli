@@ -39,6 +39,8 @@ func (c *Client) Tools(ctx context.Context) ([]tool.Tool, error) {
 
 				Schema: &schema,
 
+				Meta: t.Meta,
+
 				Call: func(ctx context.Context, params map[string]any) (any, error) {
 					session, err := c.createSession(ctx, name)
 

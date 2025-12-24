@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"strings"
 	"time"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -21,6 +22,18 @@ func New(config *Config) (*Client, error) {
 	}
 
 	for n, s := range config.Servers {
+		if s.Type == "" {
+			if s.URL != "" {
+				if strings.Contains(s.URL, "/sse") {
+					s.Type = "sse"
+				} else {
+					s.Type = "http"
+				}
+			} else if s.Command != "" {
+				s.Type = "stdio"
+			}
+		}
+
 		switch s.Type {
 		case "stdio", "command":
 			env := os.Environ()

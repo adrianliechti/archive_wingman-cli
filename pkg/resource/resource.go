@@ -14,5 +14,7 @@ type Resource struct {
 
 	ContentType string
 
+	Meta map[string]any
+
 	Read ReadHandler
 }

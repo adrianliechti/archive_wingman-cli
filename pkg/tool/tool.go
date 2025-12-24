@@ -16,6 +16,8 @@ type Tool struct {
 
 	Schema *Schema
 
+	Meta map[string]any
+
 	Call CallHandler
 }
 

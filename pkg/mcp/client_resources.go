@@ -35,6 +35,8 @@ func (c *Client) Resources(ctx context.Context) ([]resource.Resource, error) {
 
 				ContentType: r.MIMEType,
 
+				Meta: r.Meta,
+
 				Read: func(ctx context.Context) (any, error) {
 					session, err := c.createSession(ctx, name)
 
