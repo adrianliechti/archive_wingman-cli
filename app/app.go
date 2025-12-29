@@ -8,14 +8,9 @@ import (
 )
 
 var (
-	DefaultModel     string
-	DefaultModelMini string
-
-	ThinkingModel     string
-	ThinkingModelMini string
-
-	EmbeddingModel     string
-	EmbeddingModelMini string
+	DefaultModel   string
+	ThinkingModel  string
+	EmbeddingModel string
 )
 
 func MustClient(ctx context.Context) *wingman.Client {

@@ -7,7 +7,6 @@ import (
 	"strings"
 
 	"github.com/adrianliechti/wingman-cli/app"
-	"github.com/adrianliechti/wingman-cli/app/agent"
 	"github.com/adrianliechti/wingman-cli/app/bridge"
 	"github.com/adrianliechti/wingman-cli/app/chat"
 	"github.com/adrianliechti/wingman-cli/app/coder"
@@ -73,34 +72,12 @@ func initApp(client *wingman.Client) cli.Command {
 		Commands: []*cli.Command{
 			{
 				Name:  "chat",
-				Usage: "AI Chat",
+				Usage: "CLI Chat",
 
 				HideHelp: true,
 
 				Action: func(ctx context.Context, cmd *cli.Command) error {
 					return chat.Run(ctx, client, app.DefaultModel)
-				},
-			},
-			
-			{
-				Name:  "agent",
-				Usage: "MCP Agent",
-
-				HideHelp: true,
-
-				Action: func(ctx context.Context, cmd *cli.Command) error {
-					return agent.Run(ctx, client)
-				},
-			},
-
-			{
-				Name:  "bridge",
-				Usage: "MCP Bridge",
-
-				HideHelp: true,
-
-				Action: func(ctx context.Context, cmd *cli.Command) error {
-					return bridge.Run(ctx, client)
 				},
 			},
 
@@ -116,8 +93,19 @@ func initApp(client *wingman.Client) cli.Command {
 			},
 
 			{
+				Name:  "bridge",
+				Usage: "Wingman Bridge",
+
+				HideHelp: true,
+
+				Action: func(ctx context.Context, cmd *cli.Command) error {
+					return bridge.Run(ctx, client)
+				},
+			},
+
+			{
 				Name:  "powerups",
-				Usage: "Power-Ups",
+				Usage: "Wingman Power-Ups",
 
 				HideHelp: true,
 

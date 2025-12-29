@@ -5,7 +5,7 @@ go 1.25
 require (
 	github.com/JohannesKaufmann/html-to-markdown/v2 v2.5.0
 	github.com/adrianliechti/go-cli v0.0.10
-	github.com/adrianliechti/wingman v0.0.0-20251222212038-b933173e0dc6
+	github.com/adrianliechti/wingman v0.0.0-20251229142722-70862f17e849
 	github.com/charmbracelet/glamour v0.10.0
 	github.com/chromedp/chromedp v0.14.2
 	github.com/google/jsonschema-go v0.4.2
@@ -134,6 +134,6 @@ require (
 	google.golang.org/genai v1.40.0 // indirect
 	google.golang.org/genproto/googleapis/api v0.0.0-20251202230838-ff82c1b0f217 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20251213004720-97cd9d5aeac2 // indirect
-	google.golang.org/grpc v1.77.0 // indirect
+	google.golang.org/grpc v1.78.0 // indirect
 	google.golang.org/protobuf v1.36.11 // indirect
 )

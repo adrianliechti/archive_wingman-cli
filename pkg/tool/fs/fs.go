@@ -231,6 +231,12 @@ func (fs *FS) Tools(ctx context.Context) ([]tool.Tool, error) {
 func (fs *FS) FindText(path, pattern string) ([]FileInfo, error) {
 	path = filepath.Join(fs.root, path)
 
+	re, err := regexp.Compile(pattern)
+
+	if err != nil {
+		return nil, err
+	}
+
 	var result []FileInfo
 
 	filepath.Walk(path, func(path string, info os.FileInfo, err error) error {
@@ -248,9 +254,7 @@ func (fs *FS) FindText(path, pattern string) ([]FileInfo, error) {
 			return err
 		}
 
-		matches, err := regexp.Match(pattern, data)
-
-		if err != nil || !matches {
+		if !re.Match(data) {
 			return nil
 		}
 
@@ -311,7 +315,7 @@ func (fs *FS) ListDir(path string) ([]FileInfo, error) {
 }
 
 func (fs *FS) CreateFile(path, content string) error {
-	path = filepath.Join(fs.root, path)
+	path = fs.resolvePath(path)
 
 	os.MkdirAll(filepath.Dir(path), 0755)
 	return os.WriteFile(path, []byte(content), 0644)
